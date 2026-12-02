@@ -1,10 +1,10 @@
-/* App #2A GitHub Pages test-only bridge for the two existing lookup calls. */
+/* App #2A Cloudflare test bridge for the two existing lookup calls. */
 (function () {
   'use strict';
   var requests = 0;
   function lookup(method, regId, success, failure) {
     var api = String(window.RONIN_APP2A_API_URL || '').trim();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(api)) {
+    if (api !== 'https://ronin-registration-api.teamroninbacoor.workers.dev/') {
       failure(new Error('The separate App #2A test API URL has not been configured.'));
       return;
     }
@@ -34,7 +34,6 @@
     script.src = api + separator + 'method=' + encodeURIComponent(method) + '&registrationId=' + encodeURIComponent(id) + '&callback=' + encodeURIComponent(callbackName);
     document.head.appendChild(script);
   }
-  // Preserve the existing google.script.run success/failure chaining without changing UI code.
   function Run(success, failure) {
     this.success = success || function () {};
     this.failure = failure || function () {};
